@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.github.davidnewcomb</groupId>
+  <artifactId>daub</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>Daub</name>
+  <description>
+    A bitmap painting program in the spirit of the classic system paint accessories,
+    written in plain Java Swing.
+  </description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+    <junit.version>5.12.2</junit.version>
+    <main.class>com.github.davidnewcomb.daub.Daub</main.class>
+    <!-- Tests that open a window are tagged "ui"; the -Pui profile clears this. -->
+    <excluded.test.groups>ui</excluded.test.groups>
+    <!-- -Dawt.headless=true runs the suite as a machine with no display would. -->
+    <awt.headless>false</awt.headless>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- A stable name, so the scripts and jpackage do not chase the version. -->
+    <finalName>daub</finalName>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.3</version>
+        <configuration>
+          <excludedGroups>${excluded.test.groups}</excludedGroups>
+          <systemPropertyVariables>
+            <!-- Swing wants a display even for the tests that show no window. -->
+            <java.awt.headless>${awt.headless}</java.awt.headless>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>${main.class}</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- mvn test -Pui also runs the tests that open real windows. -->
+    <profile>
+      <id>ui</id>
+      <properties>
+        <excluded.test.groups></excluded.test.groups>
+      </properties>
+    </profile>
+  </profiles>
+</project>
