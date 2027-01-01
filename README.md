@@ -1,11 +1,19 @@
 # Daub
 
+Microsoft Paint rewritten in Java with a few extra tweaks.
+
 A bitmap painting program for the desktop in the spirit of the classic system paint
 accessories: a tool box down the left, a colour box along the bottom, and a white
 canvas you draw straight onto. Written in plain Java Swing — no dependencies, no
 build system beyond `javac`.
 
 ![The Daub window](docs/screenshot.png)
+
+## The name
+
+To **daub** is to apply paint in rough, bold strokes. It's an ordinary English word for painting
+without precision, which is a fair description of a 16-tool bitmap editor — and mildly
+self-deprecating in a way that suits a paint accessory rather than a serious image editor.
 
 ## Running it
 
