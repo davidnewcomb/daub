@@ -11,7 +11,7 @@ build system beyond `javac`.
 
 ## The name
 
-To **daub** is to apply paint in rough, bold strokes. It's an ordinary English word for painting
+To *daub* is to apply paint in rough, bold strokes. It's an ordinary English word for painting
 without precision, which is a fair description of a 16-tool bitmap editor — and mildly
 self-deprecating in a way that suits a paint accessory rather than a serious image editor.
 
